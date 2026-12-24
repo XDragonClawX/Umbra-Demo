@@ -4672,7 +4672,7 @@ vec3 fog(vec3 p,float ds,float L,inout float tr){
  result+=erupt*burst*vec3(3.9,1.48,.57)*min(ds,1.2)*(.6+2.*ribbon);
  float shafts=pow(max(0.,cos(az*13.+.53*h+2.*smoke)),9.);
  result+=rays*edge*shafts*vec3(.99,.52,.24)*exp(-.51*abs(h)-.26*r)*min(ds,1.5)*(.13+.71*event)*(.39+ribbon);
- result*=mix(vec3(1.16,.65,.36),vec3(.62,1.02,1.8),smoothstep(.45,1.55,temperature)) * vec3(1.12,1.19,.93);\r
+ result*=mix(vec3(1.16,.65,.36),vec3(.62,1.02,1.8),smoothstep(.45,1.55,temperature)) * vec3(1.12,1.19,.93);
 
  return prev*result*(1.-immersion*.33);
 }
@@ -4915,7 +4915,7 @@ vec3 night(vec2 p,float r,float a,vec2 unit){
  vec2 weave=sin(gl_FragCoord.xy*2.09);
  c*=1.+.024*weave.x*weave.y+.045*(n(gl_FragCoord.xy)-.5);
  return mix(vec3(.006,.009,.025),c,smoothstep(.24,.55,r+.06*(f(p*13.)-.5)));
-}\r
+}
 uniform highp sampler3D turbulence;
 float irisNoise(vec3 v){return textureLod(turbulence,(v+.5)/96.,0.).r;}
 uniform float yaw;
@@ -4966,7 +4966,7 @@ vec3 watcher(vec3 base){
    vec3 thread=mix(vec3(.18,.83,1.),vec3(1.,.61,.21),warmth);
    iris*=.56+.86*fiber;
    iris+=thread*band*(.68*fiber*fiber+.57*glint)*(.56+.8*light);
-   iris+=vec3(1.,.62,.24)*exp(-sq((inner-.07)/.088))*(.09+.32*fiber);\r
+   iris+=vec3(1.,.62,.24)*exp(-sq((inner-.07)/.088))*(.09+.32*fiber);
  // Two billowing banks of vapor drift together during a blink.
  float span=1.-pow(abs(p.x)/1.69,1.63);
  float y=p.y/(.78+.22*face)+.15*span+.21*(cloud-.5)+.11*(gas-.5);
@@ -4980,7 +4980,7 @@ vec3 watcher(vec3 base){
  vec3 mistLight=fade*(iris*open+edge+.09*tint*light);
  sky*=1.-.55*fade*exp(-sq((length(p)-.48)/.25));
  return sky+(1.-sky)*(1.-exp(-1.28*mistLight));
-}\r
+}
 vec3 bloom(vec2 p,float r,float a,vec3 base){
  vec3 c=base*vec3(.38,.17,.42);
  for(int i=0;i<6;i++){
@@ -5071,7 +5071,7 @@ vec3 net(vec2 hit,float gain){
  float spark=exp(-sq(across/1.82))*core;
  float haze=exp(-sq(across/4.2))*(.58*core+.29*tail);
  vec3 pulse=activeLane*resolve*(vec3(1.,.98,.85)*spark*2.2+
-    vec3(.32,1.,.89)*tail*exp(-sq(across/1.35))*1.36+vec3(.09,.84,1.)*haze);\r
+    vec3(.32,1.,.89)*tail*exp(-sq(across/1.35))*1.36+vec3(.09,.84,1.)*haze);
 
  float lines=max(lanes.x,lanes.y);
  float knots=lanes.x*lanes.y;
@@ -5137,10 +5137,10 @@ vec3 wire(vec3 base){
  vec3 rim=vec3(.54,.91,1.)*(exp(-.67*d*d)+.38*exp(-d*.17)+.14*exp(-d*.036));
  vec3 dust=vec3(.14,.43,.65)*l(base)*.41+base.bgr*.075;
  return vec3(.005,.011,.036)+dust+mesh+rim;
-}\r
-\r
-\r
-\r
+}
+
+
+
 
 uniform float contrast5,sat5;
 void main(){
@@ -5165,16 +5165,16 @@ void main(){
  toned=mix(toned,highTone,smoothstep(.5,.91,v));
  toned=mix(toned,vec3(1.),smoothstep(.87,1.,v));
  c=mix(c,toned,colorMix);c=mix(vec3(l(c)),c,sat5);gl_FragColor=vec4((c-.35)*contrast5+.35,1.);
-}\r
-\r
-\r
-\r
-\r
-\r
-\r
-\r
-\r
-\r
+}
+
+
+
+
+
+
+
+
+
 `;var Kd=`// Foreground worlds. All projections use the same height-normalized view plane.
 varying vec2 st;
 uniform sampler2D universe,noise;
@@ -5383,8 +5383,8 @@ void main(){
  if(worlds[3]>.0001)col+=worlds[3]*shore(p,bg);
  if(worlds[4]>.0001)col+=worlds[4]*frozen(p,bg);
  gl_FragColor=vec4(col,1.);
-}\r
-\r
+}
+
 `;var q=i=>document.querySelector(i),Xt=q("canvas"),vt=new cl({canvas:Xt,antialias:!1}),th=new Vt(new Mi(2,2)),Js=new Qi(-1,1,1,-1,0,2);th.frustumCulled=!1;function af(i,e,t,n,s,r=!1){let a=new Xi(i,e,t,n,s);return a.magFilter=a.minFilter=Ct,r&&(a.wrapS=a.wrapT=ji,a.generateMipmaps=!0,a.minFilter=ii),a.needsUpdate=!0,a}var Cn=4096,ai=12/511,nh=Math.floor(Math.PI/ai)+2,vl=Math.sqrt(6.75),Pi=new Float32Array(Cn*nh),dl=i=>1.5*i*i-i;for(let i=0;i<Cn;i++){let e=i/(Cn-1)*2-1,t=vl+e*Math.abs(e)*(e<0?vl:48),n=0,s=1/Math.max(1e-5,t);for(let r=0;r<nh;r++){Pi[i+Cn*r]=n;let a=dl(n),o=s+ai*a/2,l=dl(n+ai*s/2),c=s+ai*l/2,h=dl(n+ai*o/2),p=s+ai*h,u=dl(n+ai*c);if(n+=ai*(s+2*o+2*c+p)/6,s+=ai*(a+2*l+2*h+u)/6,n<0)break;if(n>1){for(let g=r+1;g<nh;g++)Pi[i+Cn*g]=1;break}}}var Qd=713,At=()=>(Qd=Math.imul(Qd,1664525)+1013904223>>>0)/4294967296,OA=af(Uint8Array.from({length:512**2},()=>At()*256),512,512,is,It,!0),jr=new Uint8Array(4096*2048*4);for(let i=0;i<21e5;i++){let e=At()*4096|0,t=Math.acos(2*At()-1)/Math.PI*2048|0,n=At()**12,s=At();for(let r=-1;r<=1;r++)for(let a=-1;a<=1;a++){let o=((e+r+4096)%4096+(t+a)*4096)*4,l=(2+250*n)*Math.exp(-(r*r+a*a)/(.21+.28*n));i>145e3&&(l*=.022),!(l<jr[o])&&(jr[o]=l*(.55+.45*s),jr[o+1]=l*.8,jr[o+2]=l*(1-.5*s))}}var BA=af(jr,4096,2048,rn,It,!0),Jc=1173,Di=new Fs(Uint8Array.from({length:96**3},()=>(Jc=Math.imul(Jc,1664525)+1013904223>>>0,Jc>>>24)),96,96,96);Di.format=is;Di.minFilter=Di.magFilter=Ct;Di.wrapS=Di.wrapT=Di.wrapR=ji;Di.needsUpdate=!0;var ie={},ih={invDistance:0,immersion:0,turbulence:Di,disturbers:Array.from({length:5},()=>new et),tier:1,jets:0,focus:0,shutter:1,dt:0,previous:null,exposure:null,sky:BA,noise:OA,time:0,tilt:.16,yaw:0,zoom:1,bank:.128,pan:0,lift:0,res:new Be,mode:0,src:null},oi=Array.from({length:7},(i,e)=>new Tt(1,1,{depthBuffer:e===0,type:vt.extensions.has("EXT_color_buffer_float")?sn:It}));oi.forEach((i,e)=>ih["b"+e]=i.texture);for(let i in ih)ie[i]={value:ih[i]};function ps(i){return new Ft({uniforms:ie,vertexShader:"varying vec2 st; void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}",fragmentShader:i})}var xh=new Tt(1,1,{depthBuffer:!1}),li=new Float32Array([1,0,0,0,0,0,0,0,0]);Object.assign(ie,{plate:{value:xh.texture},styles:{value:li},amount:{value:1},colorMix:{value:0},lowTone:{value:new F},midTone:{value:new F},highTone:{value:new F}});var kA=ps(Jd),zA=ps(Kd),sh=new Tt(1,1,{depthBuffer:!1}),gn=new Float32Array([0,0,0,1,0]);ie.universe={value:sh.texture};ie.worlds={value:gn};ie.journeyLift={value:0};function VA(){let i=gn[0]<.99999,e=i?sh:null;i&&sh.setSize(ie.res.value.x,ie.res.value.y),ie.contrast5.value===1&&ie.sat5.value===1&&!ie.colorMix.value&&(li[0]===1||!ie.amount.value)?Ui($d,e):(Ui($d,xh),Ui(kA,e)),i&&Ui(zA,null)}var of=ps(Zd),GA=ps(`varying vec2 st;uniform sampler2D src;
 void main(){vec2 p=1./vec2(textureSize(src,0));vec3 c=vec3(0.);
 for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)c+=texture2D(src,st+vec2(x,y)*p*1.35).rgb*float((2-abs(x))*(2-abs(y)))/16.;
